@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/banner.svg" alt="A 3D solar system: the sun at the center with six planets on tilted orbits" width="100%" />
+  <img src="https://raw.githubusercontent.com/123jols/123jols/output/banner.svg" alt="A 3D solar system with my profile picture as the sun and my 30 skills orbiting it on tilted rings" width="100%" />
 </p>
 
 <p align="center">
@@ -43,10 +43,6 @@
 <img src="./assets/divider.svg" width="100%" />
 
 ## 🛰️ Tools in Orbit
-
-<p align="center">
-  <img src="./assets/skills-orbit.svg" alt="Skills orbiting a UI/UX core. Frontend: HTML, CSS, JavaScript, TypeScript, React, Next.js. Backend and data: Node.js, Express, REST APIs, Supabase, PostgreSQL, MongoDB, Prisma, SQLite, Vite, Three.js. AI, mobile and cloud: Python, Gemini, Claude and OpenAI APIs, TensorFlow, MediaPipe, OpenCV, Capacitor, Leaflet, MapLibre, Vercel, Docker, AWS, Cloudflare." width="100%" />
-</p>
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=html,css,js,ts,react,nextjs,vite,threejs,nodejs,express&theme=dark" alt="frontend and backend icons" /><br/>
