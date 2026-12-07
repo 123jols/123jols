@@ -157,16 +157,11 @@
 ## ☄️ Telemetry
 
 <p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=123jols&show_icons=true&hide_border=true&count_private=true&custom_title=Mission%20Stats&bg_color=05070d&title_color=c4b5fd&icon_color=7dd3fc&text_color=cbd5e1&ring_color=f472b6" alt="stats" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=123jols&layout=compact&hide_border=true&custom_title=Elements%20Discovered&bg_color=05070d&title_color=c4b5fd&text_color=cbd5e1" alt="top languages" />
+  <img width="100%" src="https://raw.githubusercontent.com/123jols/123jols/output/telemetry.svg" alt="Telemetry: contributions, commits, pull requests, public repos, top languages and 52 weeks of activity" />
 </p>
 
 <p align="center">
   <img src="https://streak-stats.demolab.com?user=123jols&hide_border=true&background=05070D&ring=A78BFA&fire=F472B6&currStreakNum=7DD3FC&sideNums=C4B5FD&currStreakLabel=F472B6&sideLabels=CBD5E1&dates=64748B&stroke=1E1B4B" alt="streak" />
-</p>
-
-<p align="center">
-  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=123jols&hide_border=true&area=true&bg_color=05070d&color=c4b5fd&line=a78bfa&point=7dd3fc&area_color=7c3aed&custom_title=Orbit%20Activity" alt="activity graph" />
 </p>
 
 <p align="center">
