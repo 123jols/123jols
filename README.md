@@ -1,10 +1,16 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/123jols/123jols/output/banner.svg" alt="A 3D solar system with my profile picture as the sun and my 30 skills orbiting it on tilted rings" width="100%" />
+  <picture>
+    <source media="(max-width: 768px)" srcset="https://raw.githubusercontent.com/123jols/123jols/output/banner-mobile.svg" />
+    <img src="https://raw.githubusercontent.com/123jols/123jols/output/banner.svg" alt="A 3D solar system with my profile picture as the sun and my 30 skills orbiting it on tilted rings" width="100%" />
+  </picture>
 </p>
 
 <p align="center">
   <a href="https://github.com/123jols">
+    <picture>
+    <source media="(max-width: 768px)" srcset="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=600&size=34&pause=1200&color=C4B5FD&center=true&vCenter=true&width=600&height=70&lines=Hi%2C+I%27m+Joelito+%E2%9C%A6;UI%2FUX+designer+%26+dev;Learning+by+building;From+idea+to+app+%F0%9F%9A%80" />
     <img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=500&size=22&pause=1200&color=C4B5FD&center=true&vCenter=true&width=700&lines=Hi%2C+I'm+Joelito+%E2%9C%A6+IT+student+%26+intern;Aspiring+UI%2FUX+designer+and+software+engineer;Learning+by+building%3A+mobile%2C+AI%2C+AR+and+web;From+idea+to+app+%F0%9F%9A%80" alt="typing intro" />
+  </picture>
   </a>
 </p>
 
@@ -20,7 +26,10 @@
 ## 🪐 Mission Log
 
 <p align="center">
-  <img src="./assets/mission-log.svg" alt="Terminal: Joelito Laurente, IT student and intern in Cebu. Aspiring UI/UX designer and software engineer. IT Intern at BAI Philippines, capstone developer on SignBridge, BS Information Technology at ACLC College of Mandaue. Open to internships and collabs." width="100%" />
+  <picture>
+    <source media="(max-width: 768px)" srcset="https://raw.githubusercontent.com/123jols/123jols/main/assets/mission-log-mobile.svg" />
+    <img src="./assets/mission-log.svg" alt="Terminal: Joelito Laurente, IT student and intern in Cebu. Aspiring UI/UX designer and software engineer. IT Intern at BAI Philippines, capstone developer on SignBridge, BS Information Technology at ACLC College of Mandaue. Open to internships and collabs." width="100%" />
+  </picture>
 </p>
 
 <table>
@@ -54,7 +63,10 @@
 ## 🌌 Project Constellation
 
 <p align="center">
-  <img src="./assets/constellation.svg" alt="Eight projects drawn as a constellation: TransitGo, SignBridge, BAI Network Monitor, Heart Anatomy AR, Low Tide, Nova, My AI Chat and Mobile Store CRUD" width="100%" />
+  <picture>
+    <source media="(max-width: 768px)" srcset="https://raw.githubusercontent.com/123jols/123jols/main/assets/constellation-mobile.svg" />
+    <img src="./assets/constellation.svg" alt="Eight projects drawn as a constellation: TransitGo, SignBridge, BAI Network Monitor, Heart Anatomy AR, Low Tide, Nova, My AI Chat and Mobile Store CRUD" width="100%" />
+  </picture>
 </p>
 
 <table>
@@ -153,7 +165,10 @@
 ## ☄️ Telemetry
 
 <p align="center">
-  <img width="100%" src="https://raw.githubusercontent.com/123jols/123jols/output/telemetry.svg" alt="Telemetry: contributions, commits, pull requests, public repos, top languages and 52 weeks of activity" />
+  <picture>
+    <source media="(max-width: 768px)" srcset="https://raw.githubusercontent.com/123jols/123jols/output/telemetry-mobile.svg" />
+    <img src="https://raw.githubusercontent.com/123jols/123jols/output/telemetry.svg" alt="Telemetry: contributions, commits, pull requests, public repos, top languages and 52 weeks of activity" width="100%" />
+  </picture>
 </p>
 
 <p align="center">
@@ -161,7 +176,10 @@
 </p>
 
 <p align="center">
-  <img width="100%" src="https://raw.githubusercontent.com/123jols/123jols/output/space-shooter.svg" alt="A spaceship targeting and blasting every square of my contribution graph" />
+  <picture>
+    <source media="(max-width: 768px)" srcset="https://raw.githubusercontent.com/123jols/123jols/output/space-shooter-mobile.svg" />
+    <img src="https://raw.githubusercontent.com/123jols/123jols/output/space-shooter.svg" alt="A spaceship targeting and blasting every square of my contribution graph" width="100%" />
+  </picture>
 </p>
 
 <p align="center">
@@ -183,5 +201,8 @@
 </p>
 
 <p align="center">
-  <img src="./assets/footer.svg" alt="A rocket lifting off from a purple planet" width="100%" />
+  <picture>
+    <source media="(max-width: 768px)" srcset="https://raw.githubusercontent.com/123jols/123jols/main/assets/footer-mobile.svg" />
+    <img src="./assets/footer.svg" alt="A rocket lifting off from a purple planet" width="100%" />
+  </picture>
 </p>

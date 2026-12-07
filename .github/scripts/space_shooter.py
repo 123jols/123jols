@@ -70,6 +70,7 @@ COLORS = ["#121530", "#312e81", "#5b21b6", "#8b5cf6", "#c4b5fd"]
 CELL, GAP = 11, 3
 PITCH = CELL + GAP
 LEFT, TOP = 46, 64
+FS, SHIP, TWO_LINE_HUD = 11, 1.0, False
 SHOT, MOVE_PER_COL, MIN_MOVE = 0.16, 0.035, 0.18
 
 
@@ -77,8 +78,8 @@ def build(weeks, total, user):
     cols = len(weeks)
     gw, gh = cols * PITCH, 7 * PITCH
     W = LEFT + gw + 30
-    ship_y = TOP + gh + 52
-    H = ship_y + 46
+    ship_y = TOP + gh + 52 * SHIP
+    H = ship_y + 46 * SHIP
     cx = lambda c: LEFT + c * PITCH + CELL / 2
     cy = lambda r: TOP + r * PITCH + CELL / 2
 
@@ -143,7 +144,7 @@ def build(weeks, total, user):
         if nxt - c >= 3:
             labels.append(f'<text x="{LEFT + c * PITCH}" y="{TOP - 10}" class="lb">{m}</text>')
     for r, n in [(1, "Mon"), (3, "Wed"), (5, "Fri")]:
-        labels.append(f'<text x="{LEFT - 8}" y="{cy(r) + 3.5}" class="lb" text-anchor="end">{n}</text>')
+        labels.append(f'<text x="{LEFT - 8}" y="{cy(r) + FS*.32:.1f}" class="lb" text-anchor="end">{n}</text>')
 
     # cells
     hit = {(c, r): s for s, c, r in shots}
@@ -168,17 +169,17 @@ def build(weeks, total, user):
         css.append(f"@keyframes {n}{{0%,{pct(s-.07)}{{opacity:0}}{pct(s-.06)},{pct(s)}{{opacity:1}}{pct(s+.03)},100%{{opacity:0}}}}")
         css.append(f"@keyframes {n}b{{0%,{pct(s)}{{opacity:0;transform:scale(.2)}}{pct(s+.01)}{{opacity:1;transform:scale(.4)}}{pct(s+.35)},100%{{opacity:0;transform:scale(1.6)}}}}")
         fx.append(f'<g style="animation:{n} {T:.2f}s linear infinite;opacity:0">'
-                  f'<line x1="{x}" y1="{ship_y-16}" x2="{x}" y2="{y}" stroke="#f472b6" stroke-width="5" stroke-opacity=".25" stroke-linecap="round"/>'
-                  f'<line x1="{x}" y1="{ship_y-16}" x2="{x}" y2="{y}" stroke="#fde7f3" stroke-width="1.6" stroke-linecap="round"/></g>')
+                  f'<line x1="{x}" y1="{ship_y-16*SHIP}" x2="{x}" y2="{y}" stroke="#f472b6" stroke-width="{5*SHIP}" stroke-opacity=".25" stroke-linecap="round"/>'
+                  f'<line x1="{x}" y1="{ship_y-16*SHIP}" x2="{x}" y2="{y}" stroke="#fde7f3" stroke-width="{1.6*SHIP}" stroke-linecap="round"/></g>')
         fx.append(f'<g style="animation:{n}b {T:.2f}s ease-out infinite;opacity:0;transform-box:fill-box;transform-origin:center">'
                   f'<circle cx="{x}" cy="{y}" r="9" fill="none" stroke="#7dd3fc" stroke-width="1.5"/>'
                   f'<circle cx="{x}" cy="{y}" r="4" fill="#fde68a"/>'
                   + "".join(f'<circle cx="{x+dx}" cy="{y+dy}" r="1.3" fill="#f9a8d4"/>' for dx, dy in [(-9,-4),(8,-7),(9,5),(-6,8),(0,-11)]) + "</g>")
 
-    reticle = ('<g class="ret"><g class="spin"><circle r="10" fill="none" stroke="#34d399" stroke-width="1.2" stroke-dasharray="4 3.85"/></g>'
-               '<path d="M-14 0h6M8 0h6M0 -14v6M0 8v6" stroke="#34d399" stroke-width="1.4"/></g>') if shots else ""
+    reticle = (f'<g class="ret"><g transform="scale({SHIP})"><g class="spin"><circle r="10" fill="none" stroke="#34d399" stroke-width="1.2" stroke-dasharray="4 3.85"/></g>'
+               '<path d="M-14 0h6M8 0h6M0 -14v6M0 8v6" stroke="#34d399" stroke-width="1.4"/></g></g>') if shots else ""
 
-    ship = (f'<g class="ship"><g transform="translate(0 {ship_y})">'
+    ship = (f'<g class="ship"><g transform="translate(0 {ship_y}) scale({SHIP})">'
             '<g class="fl" style="transform-origin:0 14px"><path d="M-5 14 L0 34 L5 14Z" fill="#f472b6" opacity=".9"/><path d="M-2.5 14 L0 26 L2.5 14Z" fill="#fde68a"/></g>'
             '<path d="M0 -18 C6 -10 8 0 8 12 L-8 12 C-8 0 -6 -10 0 -18Z" fill="#e2e8f0"/>'
             '<path d="M-8 2 L-22 14 L-22 18 L-8 12Z M8 2 L22 14 L22 18 L8 12Z" fill="#7c3aed"/>'
@@ -187,11 +188,15 @@ def build(weeks, total, user):
             '<rect x="-8" y="10" width="16" height="4" rx="1" fill="#94a3b8"/></g></g>')
 
     hits = len(shots)
-    hud = (f'<text x="{LEFT}" y="26" class="hud">◉ TARGETING CONTRIBUTIONS · @{user.upper()}</text>'
-           f'<text x="{W-30}" y="26" class="hud" text-anchor="end">{total} CONTRIBUTIONS · {hits} TARGETS</text>')
+    if TWO_LINE_HUD:
+        hud = (f'<text x="{W/2}" y="34" class="hud" text-anchor="middle">◉ TARGETING · @{user.upper()}</text>'
+               f'<text x="{W/2}" y="60" class="hud" text-anchor="middle" style="fill:#f472b6">{total} CONTRIBUTIONS · {hits} TARGETS</text>')
+    else:
+        hud = (f'<text x="{LEFT}" y="26" class="hud">◉ TARGETING CONTRIBUTIONS · @{user.upper()}</text>'
+               f'<text x="{W-30}" y="26" class="hud" text-anchor="end">{total} CONTRIBUTIONS · {hits} TARGETS</text>')
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
-<style>.lb{{font:11px 'SF Mono',Consolas,'Courier New',monospace;fill:#64748b}}.hud{{font:11px 'SF Mono',Consolas,'Courier New',monospace;fill:#94a3b8;letter-spacing:2px}}{"".join(css)}</style>
+<style>.lb{{font:{FS}px 'SF Mono',Consolas,'Courier New',monospace;fill:#64748b}}.hud{{font:{FS}px 'SF Mono',Consolas,'Courier New',monospace;fill:#94a3b8;letter-spacing:2px}}{"".join(css)}</style>
 <rect width="{W}" height="{H}" rx="14" fill="#05070d"/>
 <g fill="#e2e8f0">{stars}</g>
 {hud}
@@ -201,6 +206,68 @@ def build(weeks, total, user):
 {reticle}
 <line x1="{LEFT}" y1="{ship_y+30}" x2="{LEFT+gw}" y2="{ship_y+30}" stroke="#7c3aed" stroke-opacity=".25" stroke-dasharray="2 6"/>
 {ship}
+</svg>'''
+
+
+def build_mobile(weeks, total, user):
+    global CELL, GAP, PITCH, LEFT, TOP, FS, SHIP, TWO_LINE_HUD
+    keep = (CELL, GAP, PITCH, LEFT, TOP, FS, SHIP, TWO_LINE_HUD)
+    CELL, GAP = 17, 4; PITCH = CELL + GAP; LEFT, TOP = 62, 112; FS, SHIP, TWO_LINE_HUD = 17, 1.55, True
+    try:
+        return build(weeks[-26:], total, user)
+    finally:
+        CELL, GAP, PITCH, LEFT, TOP, FS, SHIP, TWO_LINE_HUD = keep
+
+
+def telemetry_mobile(st, user):
+    W, H = 600, 760
+    F = "'SF Mono',Consolas,'Courier New',monospace"
+    rnd = random.Random(4)
+    stars = "".join(f'<circle class="tw" style="animation-delay:{rnd.uniform(0,3):.1f}s" cx="{rnd.uniform(4,W-4):.0f}" cy="{rnd.uniform(4,H-4):.0f}" r="{rnd.choice([.6,.9,1.2])}"/>' for _ in range(55))
+    tiles = [("CONTRIBUTIONS", st["total"], "#c4b5fd"), ("COMMITS", st["commits"], "#7dd3fc"),
+             ("PULL REQUESTS", st["prs"], "#f472b6"), ("PUBLIC REPOS", st["repos"], "#34d399")]
+    out = []
+    for i, (lab, val, col) in enumerate(tiles):
+        x, y = 30 + (i % 2) * 280, 80 + (i // 2) * 128
+        out.append(f'<g class="in" style="animation-delay:{.2+i*.15:.2f}s">'
+                   f'<rect x="{x}" y="{y}" width="260" height="112" rx="16" fill="#0b0e1f" stroke="#1e1b4b" stroke-width="1.5"/>'
+                   f'<circle cx="{x+236}" cy="{y+24}" r="6" fill="{col}"><animate attributeName="opacity" values="1;.25;1" dur="2s" begin="{i*.5}s" repeatCount="indefinite"/></circle>'
+                   f'<text x="{x+22}" y="{y+62}" font-family="{F}" font-size="44" font-weight="700" fill="{col}">{val}</text>'
+                   f'<text x="{x+22}" y="{y+92}" font-family="{F}" font-size="16" fill="#94a3b8" letter-spacing="2">{lab}</text></g>')
+    langs = sorted(st["langs"].items(), key=lambda kv: -kv[1][0])[:4]
+    tot = sum(v[0] for _, v in langs) or 1
+    ly = 368
+    out.append(f'<text x="30" y="{ly}" font-family="{F}" font-size="16" fill="#94a3b8" letter-spacing="3">ELEMENTS DISCOVERED</text>')
+    x = 30
+    for i, (n, (size, col)) in enumerate(langs):
+        w = max(4, 540 * size / tot)
+        out.append(f'<rect x="{x:.1f}" y="{ly+16}" width="{w:.1f}" height="14" fill="{col}" class="grow" style="animation-delay:{.6+i*.12:.2f}s;transform-origin:{x:.1f}px 0"/>')
+        x += w
+    for i, (n, (size, col)) in enumerate(langs):
+        cx_, cy_ = 30 + (i % 2) * 280, ly + 66 + (i // 2) * 34
+        out.append(f'<g class="in" style="animation-delay:{.9+i*.1:.2f}s"><circle cx="{cx_+8}" cy="{cy_-6}" r="8" fill="{col}"/>'
+                   f'<text x="{cx_+26}" y="{cy_}" font-family="{F}" font-size="19" fill="#e2e8f0">{n} <tspan fill="#64748b">{100*size/tot:.0f}%</tspan></text></g>')
+    counts = st["counts"][-52:]
+    ax, ay, aw, ah = 30, 520, 540, 200
+    mx = max(counts) or 1
+    pts = [(ax + aw * i / (len(counts) - 1), ay + 30 + (ah - 30) - (ah - 50) * c / mx) for i, c in enumerate(counts)]
+    line = "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts)
+    out.append(f'<text x="{ax}" y="{ay}" font-family="{F}" font-size="16" fill="#94a3b8" letter-spacing="3">ORBIT ACTIVITY · 52 WEEKS</text>')
+    out.append(f'<path d="{line} L{ax+aw} {ay+ah} L{ax} {ay+ah} Z" fill="url(#ar)" class="in" style="animation-delay:1.6s"/>')
+    out.append(f'<path d="{line}" fill="none" stroke="#a78bfa" stroke-width="3" stroke-linejoin="round" class="draw"/>')
+    px, py = pts[-1]
+    out.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="6" fill="#7dd3fc"/><circle cx="{px:.1f}" cy="{py:.1f}" r="6" fill="none" stroke="#7dd3fc" stroke-width="2"><animate attributeName="r" values="6;20" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.6s" repeatCount="indefinite"/></circle>')
+    pk = max(range(len(counts)), key=lambda i: counts[i])
+    out.append(f'<text x="{min(pts[pk][0], 520):.1f}" y="{pts[pk][1]-12:.1f}" text-anchor="middle" font-family="{F}" font-size="16" fill="#f472b6">peak {counts[pk]}</text>')
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
+<defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c3aed" stop-opacity=".5"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></linearGradient></defs>
+<style>.tw{{animation:tw 3s ease-in-out infinite}}@keyframes tw{{0%,100%{{opacity:.2}}50%{{opacity:1}}}}
+.in{{opacity:0;animation:in .6s ease-out forwards}}@keyframes in{{to{{opacity:1}}}}
+.grow{{transform:scaleX(0);animation:grow .8s ease-out forwards}}@keyframes grow{{to{{transform:scaleX(1)}}}}
+.draw{{stroke-dasharray:2000;stroke-dashoffset:2000;animation:draw 2.2s ease-out .4s forwards}}@keyframes draw{{to{{stroke-dashoffset:0}}}}</style>
+<rect width="{W}" height="{H}" rx="22" fill="#05070d"/><g fill="#e2e8f0">{stars}</g>
+<text x="300" y="46" text-anchor="middle" font-family="{F}" font-size="17" fill="#94a3b8" letter-spacing="4">☄ TELEMETRY · ★ {st["stars"]}</text>
+{"".join(out)}
 </svg>'''
 
 
@@ -272,6 +339,8 @@ if __name__ == "__main__":
     out = sys.argv[2]
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     open(out, "w").write(build(weeks, total, user))
-    tele = os.path.join(os.path.dirname(out) or ".", "telemetry.svg")
-    open(tele, "w").write(telemetry(st, user))
-    print("wrote", out, tele)
+    d = os.path.dirname(out) or "."
+    open(out.replace(".svg", "-mobile.svg"), "w").write(build_mobile(weeks, total, user))
+    open(os.path.join(d, "telemetry.svg"), "w").write(telemetry(st, user))
+    open(os.path.join(d, "telemetry-mobile.svg"), "w").write(telemetry_mobile(st, user))
+    print("wrote", sorted(os.listdir(d)))
