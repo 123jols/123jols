@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 40" width="1200" height="40">
+<defs><linearGradient id="l" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed" stop-opacity="0"/><stop offset=".2" stop-color="#7c3aed"/><stop offset=".5" stop-color="#0ea5e9"/><stop offset=".8" stop-color="#f472b6"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/></linearGradient>
+<radialGradient id="d"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#7dd3fc"/><stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/></radialGradient></defs>
+<line x1="0" y1="20" x2="1200" y2="20" stroke="url(#l)" stroke-width="1.5"/>
+<circle cy="20" r="10" fill="url(#d)"><animate attributeName="cx" values="-20;1220" dur="6s" repeatCount="indefinite"/></circle>
+<circle cy="20" r="6" fill="url(#d)" opacity=".7"><animate attributeName="cx" values="1220;-20" dur="9s" repeatCount="indefinite"/></circle>
+<g fill="#e2e8f0"><circle cx="300" cy="20" r="2"><animate attributeName="opacity" values=".2;1;.2" dur="2.0s" repeatCount="indefinite"/></circle><circle cx="600" cy="20" r="2"><animate attributeName="opacity" values=".2;1;.2" dur="2.5s" repeatCount="indefinite"/></circle><circle cx="900" cy="20" r="2"><animate attributeName="opacity" values=".2;1;.2" dur="3.0s" repeatCount="indefinite"/></circle></g>
+</svg>
